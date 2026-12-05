@@ -39,7 +39,7 @@ All test samples were retained to preserve the official test split.
 
 ## Methodology
 
-The project is organized into nine main steps:
+The project is organized into ten main steps:
 
 1. Data loading and exploration.
 2. Data cleaning and text preprocessing.
@@ -50,6 +50,7 @@ The project is organized into nine main steps:
 7. Confusion matrix and analysis of important words.
 8. Automatic and manual error analysis.
 9. Live prediction demo.
+10. Save the trained model and preprocessing data for the interactive demo.
 
 ### Text Preprocessing
 
