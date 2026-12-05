@@ -1,4 +1,3 @@
-
 # News Topic Classifier (A13)
 
 A Natural Language Processing project that classifies newsgroup posts into four topics using Multinomial Naive Bayes, Logistic Regression, TF-IDF, and word count features.
@@ -7,13 +6,13 @@ A Natural Language Processing project that classifies newsgroup posts into four 
 **University:** Al-Baha University  
 **Instructor:** Dr. Mohammed Alliheedi
 
-This project was developed and tested in Google Colab before being published on GitHub. This repository contains the final implementation and supporting project files.
+The development and testing of this project have been done using Google Colab prior to publishing on Github where this repository can be found.
 
 ## Project Overview
 
-The objective of this project is to build and evaluate a text classification system that automatically identifies the topic of a given newsgroup post.
+The goal of this project is to develop and test a text classifier which can automatically classify the topic of a particular newsgroup message.
 
-The project compares two classification algorithms and two feature extraction methods to determine which combination performs best, using Macro-F1 as the primary evaluation metric.
+In this project, two different classification techniques and two different features extraction approaches have been compared in order to find out which combination works better based on the Macro-F1 score.
 
 ## Dataset
 
@@ -39,29 +38,29 @@ All test samples were retained to preserve the official test split.
 
 ## Methodology
 
-The project is organized into ten main steps:
+The project consists of ten key stages:
 
-1. Data loading and exploration.
-2. Data cleaning and text preprocessing.
-3. Majority-class baseline.
+1. Loading and exploring the data.
+2. Cleaning the data and preprocessing the texts.
+3. Majority class baseline.
 4. Multinomial Naive Bayes classification.
 5. Logistic Regression classification.
-6. Final model evaluation.
-7. Confusion matrix and analysis of important words.
+6. Evaluation of the final model.
+7. Confusion matrix and analyzing the most important words.
 8. Automatic and manual error analysis.
-9. Live prediction demo.
-10. Save the trained model and preprocessing data for the interactive demo.
+9. Demo of predictions in real-time mode.
+10. Saving the trained model and preprocessing data for demo purposes.
 
 ### Text Preprocessing
 
-- Removal of headers, footers, and quoted replies.
-- Removal of empty and duplicate training samples.
-- Removal of exact training samples overlapping with the test set.
-- Removal of repeated lines and signatures.
-- Lowercase conversion.
-- Email and URL removal.
-- Tokenization using NLTK.
-- Removal of stopwords, non-alphabetical tokens, and words shorter than three characters.
+- Removal of headers, footers and quoted responses.
+- Removal of empty and duplicate train examples.
+- Removal of exact train examples that coincide with the test set.
+- Removal of duplicated and signature lines.
+- Conversion to lowercase.
+- Removal of emails and URLs.
+- Tokenization with NLTK.
+- Removal of stopwords, non-alphabetical words and short (<3) words.
 
 ### Feature Extraction
 
@@ -70,16 +69,16 @@ The project is organized into ten main steps:
 
 ### Model Training and Evaluation
 
-- Majority-class baseline using DummyClassifier.
-- Multinomial Naive Bayes.
+- Dummy Classifier for the majority class.
+- Multinomial Naïve Bayes.
 - Logistic Regression.
-- Stratified 5-fold cross-validation on the training set.
-- Hyperparameter tuning using GridSearchCV.
-- Fixed random seed: 42.
-- Primary evaluation metric: Macro-F1.
+- Stratified 5-fold cross-validation on the training data.
+- Hyperparameter optimization with GridSearchCV.
+- Set seed: 42.
+- Main performance metric: Macro F1 score.
 - Additional metrics: Accuracy, Precision, and Recall.
 
-The final model was selected based on cross-validation performance before final test evaluation.
+Selection of the final model was done based on its performance through cross-validation.
 
 ## Results
 
@@ -98,7 +97,7 @@ The best-performing model was **Multinomial Naive Bayes with TF-IDF**, achieving
 - Test Accuracy: **87.0%**
 - Correct predictions: **1,370 out of 1,575**
 
-TF-IDF achieved higher Macro-F1 scores than word counts for both classifiers in the reported experiments.
+TF-IDF attained better Macro-F1 values than word counts in the case of both classifiers.
 
 ## Error Analysis
 
@@ -112,7 +111,7 @@ The selected model misclassified 205 test samples.
 | Remaining mistakes | 74 |
 | **Total** | **205** |
 
-Additionally, 30 misclassified samples were manually examined to identify possible reasons for incorrect predictions, including limited context, overlapping vocabulary, off-topic content, and word ambiguity.
+Moreover, 30 examples of misclassification were manually reviewed to understand potential causes behind the inaccurate prediction such as lack of context, overlapping of vocabulary, irrelevant topics, and ambiguity of words.
 
 ## Repository Structure
 
@@ -146,15 +145,15 @@ News-Topic-Classifier/
 3. Select **Runtime → Run all**.
 4. Follow the notebook sections to view the results, confusion matrix, error analysis, and prediction examples.
 
-The dataset is downloaded automatically using scikit-learn. An internet connection is required for downloading the dataset and NLTK resources.
+The dataset is automatically downloaded using scikit-learn. Internet access will be required to download the dataset and NLTK data.
 
-No manual dataset upload or GPU is required.
+Neither dataset uploading nor GPU usage is required.
 
 ## Optional Interactive Demo
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aree-77/News-Topic-Classifier/blob/main/interactive_demo/Interactive_Demo.ipynb)
 
-An additional Gradio interface allows users to enter their own text and view the predicted topic and estimated probabilities for all four categories.
+Another feature of the Gradio interface enables the user to type their own text and see the classification topic and probability of all the four classes.
 
 ### How to Use
 
@@ -164,7 +163,7 @@ An additional Gradio interface allows users to enter their own text and view the
 4. Enter a text or select one of the provided examples.
 5. Click **Classify Text**.
 
-The demo automatically downloads the saved model and preprocessing data from GitHub. No retraining or manual file upload is required.
+The demo automatically retrieves the saved model and pre-processing data from GitHub. Retraining and manual upload of files are not needed.
 
 ### Tested Environment
 
@@ -178,18 +177,20 @@ The demo automatically downloads the saved model and preprocessing data from Git
 
 The demo notebook installs the required library versions automatically.
 
-> **Important:** The interactive interface is an optional extension and is completely independent of the main project notebook. The main project can be executed and evaluated without Gradio. If the interactive interface is unavailable, the built-in prediction demo in Step 9 of the main notebook can still be used.
+> **Important:** The interactive interface is an add-on component and is entirely separate from the main project notebook. This project can be run and graded without Gradio. Even in case the interactive interface is not available, the prediction demo available within step 9 of the main notebook will suffice.
 
-Gradio sharing links are temporary and depend on the active runtime and external service availability. Predicted probabilities should not be interpreted as guaranteed correctness. Avoid entering sensitive information into the shared interface.
+The gradio sharing link is temporary and is dependent on the runtime and the availability of the external service, Predicted probabilities do not guarantee correct classifications. Be careful about entering any sensitive data into the interface.
 
-Only load the provided Joblib files from a trusted version of this repository.
+Please only import the provided joblib files from this version of the repository.
 
 ## Limitations
 
-- The dataset contains historical newsgroup posts and covers only four topics.
-- Text preprocessing may remove useful information, such as numbers and short technical terms.
-- The test set includes 63 samples that became empty after preprocessing.
-- The manually reviewed errors represent a selected subset of misclassified samples, and the suggested causes are not confirmed explanations of model behavior.
+• The dataset consists of historical newsgroup articles and involves only four categories.
+• Text processing can result in loss of information, like numbers and abbreviations.
+• 63 test samples became empty after preprocessing but were retained for evaluation.
+• Errors that were analyzed by humans are just some examples of misclassified data, and the offered reasons are not necessarily true for the case.
+•The list of repeated lines was created from the entire training set before cross-validation. This may cause some information leakage between folds, but its dose not impact the test set.
+
 
 ## Tools and Technologies
 
@@ -222,4 +223,4 @@ ChatGPT (OpenAI) and Claude (Anthropic) were used to assist with understanding t
 
 ---
 
-Developed as part of the CS1763 Natural Language Processing course at Al-Baha University.
+Developed as part of the CS1763 Natural
