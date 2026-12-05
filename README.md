@@ -124,8 +124,7 @@ News-Topic-Classifier/
 └── interactive_demo/
     ├── Interactive_Demo.ipynb
     ├── trained_model.joblib
-    ├── preprocessing_data.joblib
-    └── requirements.txt
+    └── preprocessing_data.joblib
 ```
 
 | File | Description |
@@ -134,7 +133,6 @@ News-Topic-Classifier/
 | `Interactive_Demo.ipynb` | Optional standalone Gradio interface. |
 | `trained_model.joblib` | Saved TF-IDF and Multinomial Naive Bayes pipeline. |
 | `preprocessing_data.joblib` | Saved stopwords and repeated-line filtering data. |
-| `requirements.txt` | Tested library versions for the interactive demo. |
 
 ## How to Run the Main Project
 
